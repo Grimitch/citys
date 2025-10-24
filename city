@@ -1,0 +1,50 @@
+#include <iostream>
+#include <fstream>
+#include <vector>
+#include <string>
+#include <ctime>
+#include <cstdlib>
+
+using namespace std;
+
+int main() {
+    ofstream out("cities.txt");
+    if (!out.is_open()) {
+        cout << "Помилка відкриття файлу для запису!" << endl;
+        return 1;
+    }
+
+    vector<string> cities = {
+        "Київ", "Львів", "Одеса", "Харків", "Дніпро",
+        "Чернівці", "Полтава", "Ужгород", "Суми", "Вінниця"
+    };
+
+    for (auto &city : cities) {
+        out << city << endl;
+    }
+    out.close();
+
+    ifstream in("cities.txt");
+    if (!in.is_open()) {
+        cout << "Помилка відкриття файлу для читання!" << endl;
+        return 1;
+    }
+
+    vector<string> lines;
+    string line;
+    while (getline(in, line)) {
+        if (!line.empty())
+            lines.push_back(line);
+    }
+    in.close();
+
+    if (lines.empty()) {
+        cout << "Файл порожній." << endl;
+        return 0;
+    }
+
+    srand((unsigned)time(0));
+    int index = rand() % lines.size();
+
+    cout << "Випадкове місто: " << lines[index] << endl;
+}
